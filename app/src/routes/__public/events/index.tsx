@@ -1,15 +1,21 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { useState } from 'react'
 
 import { useQuery } from '@tanstack/react-query'
 import { fetchEvents } from '#/API/events'
 
 import { EventCard } from '#/components/EventCard'
+import { SearchBar } from '#/components/SearchBar'
 
 export const Route = createFileRoute('/__public/events/')({
   component: Events,
 })
 
 function Events() {
+  // States & Settings
+  const [input, setInput] = useState('')
+
+  // Data Loading
   const navigate = useNavigate()
   const { data, isPending, isError, error } = useQuery({
     queryKey: ['events'],
@@ -24,8 +30,23 @@ function Events() {
     return <p>Error: {error.message}</p>
   }
 
+  // Search Bar Flow
+
+  function handleSearch(input) {
+    setInput(input.target.value)
+
+    const results = data.filter((event) => {
+      input.target.value.includes(event.title)
+    })
+
+    console.log(results)
+  }
+
   return (
     <>
+      <section className="text-center mt-5">
+        <SearchBar input={input} handler={handleSearch} />
+      </section>
       <section className="p-10">
         <div className="flex flex-col gap-5">
           {data.map((event) => {
