@@ -14,6 +14,7 @@ import { Route as _publicRouteImport } from './routes/__public'
 import { Route as _publicIndexRouteImport } from './routes/__public/index'
 import { Route as _authenticatedDashboardIndexRouteImport } from './routes/__authenticated/dashboard/index'
 import { Route as _publicEventsIndexRouteImport } from './routes/__public/events/index'
+import { Route as _publicEventsEventIdRouteImport } from './routes/__public/events/$eventId'
 import { Route as _publicSigninSplatRouteImport } from './routes/__public/signin.$'
 import { Route as _publicSignupSplatRouteImport } from './routes/__public/signup.$'
 
@@ -41,6 +42,11 @@ const _publicEventsIndexRoute = _publicEventsIndexRouteImport.update({
   path: '/events/',
   getParentRoute: () => _publicRoute,
 } as any)
+const _publicEventsEventIdRoute = _publicEventsEventIdRouteImport.update({
+  id: '/events/$eventId',
+  path: '/events/$eventId',
+  getParentRoute: () => _publicRoute,
+} as any)
 const _publicSigninSplatRoute = _publicSigninSplatRouteImport.update({
   id: '/signin/$',
   path: '/signin/$',
@@ -54,6 +60,7 @@ const _publicSignupSplatRoute = _publicSignupSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof _publicIndexRoute
+  '/events/$eventId': typeof _publicEventsEventIdRoute
   '/signin/$': typeof _publicSigninSplatRoute
   '/signup/$': typeof _publicSignupSplatRoute
   '/dashboard/': typeof _authenticatedDashboardIndexRoute
@@ -61,6 +68,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof _publicIndexRoute
+  '/events/$eventId': typeof _publicEventsEventIdRoute
   '/signin/$': typeof _publicSigninSplatRoute
   '/signup/$': typeof _publicSignupSplatRoute
   '/dashboard': typeof _authenticatedDashboardIndexRoute
@@ -71,6 +79,7 @@ export interface FileRoutesById {
   '/__authenticated': typeof _authenticatedRouteWithChildren
   '/__public': typeof _publicRouteWithChildren
   '/__public/': typeof _publicIndexRoute
+  '/__public/events/$eventId': typeof _publicEventsEventIdRoute
   '/__public/signin/$': typeof _publicSigninSplatRoute
   '/__public/signup/$': typeof _publicSignupSplatRoute
   '/__authenticated/dashboard/': typeof _authenticatedDashboardIndexRoute
@@ -78,14 +87,27 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/signin/$' | '/signup/$' | '/dashboard/' | '/events/'
+  fullPaths:
+    | '/'
+    | '/events/$eventId'
+    | '/signin/$'
+    | '/signup/$'
+    | '/dashboard/'
+    | '/events/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/signin/$' | '/signup/$' | '/dashboard' | '/events'
+  to:
+    | '/'
+    | '/events/$eventId'
+    | '/signin/$'
+    | '/signup/$'
+    | '/dashboard'
+    | '/events'
   id:
     | '__root__'
     | '/__authenticated'
     | '/__public'
     | '/__public/'
+    | '/__public/events/$eventId'
     | '/__public/signin/$'
     | '/__public/signup/$'
     | '/__authenticated/dashboard/'
@@ -134,6 +156,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _publicEventsIndexRouteImport
       parentRoute: typeof _publicRoute
     }
+    '/__public/events/$eventId': {
+      id: '/__public/events/$eventId'
+      path: '/events/$eventId'
+      fullPath: '/events/$eventId'
+      preLoaderRoute: typeof _publicEventsEventIdRouteImport
+      parentRoute: typeof _publicRoute
+    }
     '/__public/signin/$': {
       id: '/__public/signin/$'
       path: '/signin/$'
@@ -165,6 +194,7 @@ const _authenticatedRouteWithChildren = _authenticatedRoute._addFileChildren(
 
 interface _publicRouteChildren {
   _publicIndexRoute: typeof _publicIndexRoute
+  _publicEventsEventIdRoute: typeof _publicEventsEventIdRoute
   _publicSigninSplatRoute: typeof _publicSigninSplatRoute
   _publicSignupSplatRoute: typeof _publicSignupSplatRoute
   _publicEventsIndexRoute: typeof _publicEventsIndexRoute
@@ -172,6 +202,7 @@ interface _publicRouteChildren {
 
 const _publicRouteChildren: _publicRouteChildren = {
   _publicIndexRoute: _publicIndexRoute,
+  _publicEventsEventIdRoute: _publicEventsEventIdRoute,
   _publicSigninSplatRoute: _publicSigninSplatRoute,
   _publicSignupSplatRoute: _publicSignupSplatRoute,
   _publicEventsIndexRoute: _publicEventsIndexRoute,

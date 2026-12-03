@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 
 import { useQuery } from '@tanstack/react-query'
 import { fetchEvents } from '#/API/events'
@@ -10,6 +10,7 @@ export const Route = createFileRoute('/__public/events/')({
 })
 
 function Events() {
+  const navigate = useNavigate()
   const { data, isPending, isError, error } = useQuery({
     queryKey: ['events'],
     queryFn: fetchEvents,
@@ -22,8 +23,6 @@ function Events() {
   if (isError) {
     return <p>Error: {error.message}</p>
   }
-
-  console.log(data)
 
   return (
     <>
@@ -41,6 +40,7 @@ function Events() {
                 category={event.category}
                 price={event.price}
                 availableSeats={event.availableSeats}
+                handler={() => navigate({ to: `/events/${event.id}` })}
               />
             )
           })}

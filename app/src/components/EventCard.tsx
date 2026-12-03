@@ -19,6 +19,7 @@ export function EventCard({
   category,
   price,
   availableSeats,
+  handler,
 }: EventCardProps) {
   return (
     <>
@@ -41,8 +42,13 @@ export function EventCard({
             <p className="text-gray-600 font-semibold">
               {availableSeats} places available
             </p>
+            <button
+              className="mt-5 btn bg-[#3C5EED] text-white"
+              onClick={handler}
+            >
+              + Info
+            </button>
           </div>
-          <button className="btn bg-[#3C5EED] text-white">Book now</button>
         </div>
       </div>
     </>
