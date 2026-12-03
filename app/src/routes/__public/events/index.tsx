@@ -3,6 +3,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { fetchEvents } from '#/API/events'
 
+import { EventCard } from '#/components/EventCard'
+
 export const Route = createFileRoute('/__public/events/')({
   component: Events,
 })
@@ -23,5 +25,27 @@ function Events() {
 
   console.log(data)
 
-  return <div>Hello "/events/"!</div>
+  return (
+    <>
+      <section className="p-10">
+        <div className="flex flex-col gap-5">
+          {data.map((event) => {
+            return (
+              <EventCard
+                key={event.id}
+                title={event.title}
+                description={event.description}
+                imageUrl={event.imageUrl}
+                date={event.date}
+                location={event.location}
+                category={event.category}
+                price={event.price}
+                availableSeats={event.availableSeats}
+              />
+            )
+          })}
+        </div>
+      </section>
+    </>
+  )
 }
