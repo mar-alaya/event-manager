@@ -3,7 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { fetchEvents } from '#/API/events'
 
-export const Route = createFileRoute('/events/')({
+export const Route = createFileRoute('/__public/events/')({
   component: Events,
 })
 

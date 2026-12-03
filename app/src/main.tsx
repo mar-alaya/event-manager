@@ -3,6 +3,7 @@ import { RouterProvider } from '@tanstack/react-router'
 import { getRouter } from './router'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ClerkProvider } from '@clerk/react'
 
 const router = getRouter()
 
@@ -13,8 +14,10 @@ const queryClient = new QueryClient()
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   root.render(
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>,
+    <ClerkProvider>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>
+    </ClerkProvider>,
   )
 }

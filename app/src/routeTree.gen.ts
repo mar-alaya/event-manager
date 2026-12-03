@@ -9,68 +9,180 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as EventsIndexRouteImport } from './routes/events/index'
+import { Route as _authenticatedRouteImport } from './routes/__authenticated'
+import { Route as _publicRouteImport } from './routes/__public'
+import { Route as _publicIndexRouteImport } from './routes/__public/index'
+import { Route as _authenticatedDashboardIndexRouteImport } from './routes/__authenticated/dashboard/index'
+import { Route as _publicEventsIndexRouteImport } from './routes/__public/events/index'
+import { Route as _publicSigninSplatRouteImport } from './routes/__public/signin.$'
+import { Route as _publicSignupSplatRouteImport } from './routes/__public/signup.$'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const _authenticatedRoute = _authenticatedRouteImport.update({
+  id: '/__authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EventsIndexRoute = EventsIndexRouteImport.update({
+const _publicRoute = _publicRouteImport.update({
+  id: '/__public',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const _publicIndexRoute = _publicIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => _publicRoute,
+} as any)
+const _authenticatedDashboardIndexRoute =
+  _authenticatedDashboardIndexRouteImport.update({
+    id: '/dashboard/',
+    path: '/dashboard/',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _publicEventsIndexRoute = _publicEventsIndexRouteImport.update({
   id: '/events/',
   path: '/events/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => _publicRoute,
+} as any)
+const _publicSigninSplatRoute = _publicSigninSplatRouteImport.update({
+  id: '/signin/$',
+  path: '/signin/$',
+  getParentRoute: () => _publicRoute,
+} as any)
+const _publicSignupSplatRoute = _publicSignupSplatRouteImport.update({
+  id: '/signup/$',
+  path: '/signup/$',
+  getParentRoute: () => _publicRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/events/': typeof EventsIndexRoute
+  '/': typeof _publicIndexRoute
+  '/signin/$': typeof _publicSigninSplatRoute
+  '/signup/$': typeof _publicSignupSplatRoute
+  '/dashboard/': typeof _authenticatedDashboardIndexRoute
+  '/events/': typeof _publicEventsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/events': typeof EventsIndexRoute
+  '/': typeof _publicIndexRoute
+  '/signin/$': typeof _publicSigninSplatRoute
+  '/signup/$': typeof _publicSignupSplatRoute
+  '/dashboard': typeof _authenticatedDashboardIndexRoute
+  '/events': typeof _publicEventsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/events/': typeof EventsIndexRoute
+  '/__authenticated': typeof _authenticatedRouteWithChildren
+  '/__public': typeof _publicRouteWithChildren
+  '/__public/': typeof _publicIndexRoute
+  '/__public/signin/$': typeof _publicSigninSplatRoute
+  '/__public/signup/$': typeof _publicSignupSplatRoute
+  '/__authenticated/dashboard/': typeof _authenticatedDashboardIndexRoute
+  '/__public/events/': typeof _publicEventsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/events/'
+  fullPaths: '/' | '/signin/$' | '/signup/$' | '/dashboard/' | '/events/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/events'
-  id: '__root__' | '/' | '/events/'
+  to: '/' | '/signin/$' | '/signup/$' | '/dashboard' | '/events'
+  id:
+    | '__root__'
+    | '/__authenticated'
+    | '/__public'
+    | '/__public/'
+    | '/__public/signin/$'
+    | '/__public/signup/$'
+    | '/__authenticated/dashboard/'
+    | '/__public/events/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  EventsIndexRoute: typeof EventsIndexRoute
+  _authenticatedRoute: typeof _authenticatedRouteWithChildren
+  _publicRoute: typeof _publicRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
+    '/__authenticated': {
+      id: '/__authenticated'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof _authenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/events/': {
-      id: '/events/'
+    '/__public': {
+      id: '/__public'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof _publicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/__public/': {
+      id: '/__public/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof _publicIndexRouteImport
+      parentRoute: typeof _publicRoute
+    }
+    '/__authenticated/dashboard/': {
+      id: '/__authenticated/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof _authenticatedDashboardIndexRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__public/events/': {
+      id: '/__public/events/'
       path: '/events'
       fullPath: '/events/'
-      preLoaderRoute: typeof EventsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof _publicEventsIndexRouteImport
+      parentRoute: typeof _publicRoute
+    }
+    '/__public/signin/$': {
+      id: '/__public/signin/$'
+      path: '/signin/$'
+      fullPath: '/signin/$'
+      preLoaderRoute: typeof _publicSigninSplatRouteImport
+      parentRoute: typeof _publicRoute
+    }
+    '/__public/signup/$': {
+      id: '/__public/signup/$'
+      path: '/signup/$'
+      fullPath: '/signup/$'
+      preLoaderRoute: typeof _publicSignupSplatRouteImport
+      parentRoute: typeof _publicRoute
     }
   }
 }
 
+interface _authenticatedRouteChildren {
+  _authenticatedDashboardIndexRoute: typeof _authenticatedDashboardIndexRoute
+}
+
+const _authenticatedRouteChildren: _authenticatedRouteChildren = {
+  _authenticatedDashboardIndexRoute: _authenticatedDashboardIndexRoute,
+}
+
+const _authenticatedRouteWithChildren = _authenticatedRoute._addFileChildren(
+  _authenticatedRouteChildren,
+)
+
+interface _publicRouteChildren {
+  _publicIndexRoute: typeof _publicIndexRoute
+  _publicSigninSplatRoute: typeof _publicSigninSplatRoute
+  _publicSignupSplatRoute: typeof _publicSignupSplatRoute
+  _publicEventsIndexRoute: typeof _publicEventsIndexRoute
+}
+
+const _publicRouteChildren: _publicRouteChildren = {
+  _publicIndexRoute: _publicIndexRoute,
+  _publicSigninSplatRoute: _publicSigninSplatRoute,
+  _publicSignupSplatRoute: _publicSignupSplatRoute,
+  _publicEventsIndexRoute: _publicEventsIndexRoute,
+}
+
+const _publicRouteWithChildren =
+  _publicRoute._addFileChildren(_publicRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  EventsIndexRoute: EventsIndexRoute,
+  _authenticatedRoute: _authenticatedRouteWithChildren,
+  _publicRoute: _publicRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
