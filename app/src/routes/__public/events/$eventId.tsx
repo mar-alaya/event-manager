@@ -11,17 +11,29 @@ export const Route = createFileRoute('/__public/events/$eventId')({
 function EventId() {
   // Data Loading
   const { eventId } = Route.useParams()
+  const navigate = useNavigate()
+  const { isLoaded, isSignedIn } = useAuth()
 
-  const { data } = useQuery({
+  const { data, isPending, isError, error } = useQuery({
     queryKey: ['events'],
     queryFn: fetchEvents,
   })
 
+  if (isPending) {
+    return <p>Loading Events...</p>
+  }
+
+  if (isError) {
+    return <p>Error: {error.message}</p>
+  }
+
   const selectedEvent = data.find((event) => event.id === eventId)
 
+  if (!selectedEvent) {
+    return <p>Event not found</p>
+  }
+
   // Btn Handler
-  const navigate = useNavigate()
-  const { isLoaded, isSignedIn } = useAuth()
 
   function handleBookNow() {
     if (isSignedIn) {

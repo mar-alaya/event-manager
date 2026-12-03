@@ -1,7 +1,7 @@
 {
   "events": [
     {
-      "id": "1",
+      "id": "digital-future-summit",
       "title": "Digital Future Summit",
       "description": "A conference on how AI and emerging technologies are changing the way teams build digital products.",
       "imageUrl": "https://images.unsplash.com/photo-1632383380175-812d44ec112b?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
@@ -13,7 +13,7 @@
       "availableSeats": 120
     },
     {
-      "id": "2",
+      "id": "design-thinking-workshop",
       "title": "Design Thinking Workshop",
       "description": "Work in small groups to turn a real user problem into a prototype you can test by the end of the session.",
       "imageUrl": "https://images.unsplash.com/photo-1603975711481-18b7aaca4caa?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
@@ -25,7 +25,7 @@
       "availableSeats": 24
     },
     {
-      "id": "3",
+      "id": "berlin-networking-night",
       "title": "Berlin Networking Night",
       "description": "Meet local developers, designers and founders over drinks and short introductions.",
       "imageUrl": "https://images.unsplash.com/photo-1623121181613-eeced17aea39?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
@@ -37,7 +37,7 @@
       "availableSeats": 80
     },
     {
-      "id": "4",
+      "id": "accesible-web-design",
       "title": "Accessible Web Design",
       "description": "Learn how to spot and fix common accessibility issues in navigation, forms and page layouts.",
       "imageUrl": "https://images.unsplash.com/photo-1618788372246-79faff0c3742?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
@@ -49,7 +49,7 @@
       "availableSeats": 40
     },
     {
-      "id": "5",
+      "id": "build-your-first-design-system",
       "title": "Build Your First Design System",
       "description": "Create a small set of reusable interface components and document when to use each one.",
       "imageUrl": "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
@@ -61,7 +61,7 @@
       "availableSeats": 18
     },
     {
-      "id": "6",
+      "id": "berlin-product-tech-conference",
       "title": "Berlin Product & Tech Conference",
       "description": "Product teams share what they learned from launching new features, talking to users and measuring results.",
       "imageUrl": "https://images.unsplash.com/photo-1600320844678-43cebba1cdfe?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",

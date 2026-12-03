@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as _authenticatedRouteImport } from './routes/__authenticated'
 import { Route as _publicRouteImport } from './routes/__public'
 import { Route as _publicIndexRouteImport } from './routes/__public/index'
+import { Route as _authenticatedCheckoutIndexRouteImport } from './routes/__authenticated/checkout/index'
 import { Route as _authenticatedDashboardIndexRouteImport } from './routes/__authenticated/dashboard/index'
 import { Route as _publicEventsIndexRouteImport } from './routes/__public/events/index'
 import { Route as _publicEventsEventIdRouteImport } from './routes/__public/events/$eventId'
@@ -31,6 +32,12 @@ const _publicIndexRoute = _publicIndexRouteImport.update({
   path: '/',
   getParentRoute: () => _publicRoute,
 } as any)
+const _authenticatedCheckoutIndexRoute =
+  _authenticatedCheckoutIndexRouteImport.update({
+    id: '/checkout/',
+    path: '/checkout/',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
 const _authenticatedDashboardIndexRoute =
   _authenticatedDashboardIndexRouteImport.update({
     id: '/dashboard/',
@@ -63,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/events/$eventId': typeof _publicEventsEventIdRoute
   '/signin/$': typeof _publicSigninSplatRoute
   '/signup/$': typeof _publicSignupSplatRoute
+  '/checkout/': typeof _authenticatedCheckoutIndexRoute
   '/dashboard/': typeof _authenticatedDashboardIndexRoute
   '/events/': typeof _publicEventsIndexRoute
 }
@@ -71,6 +79,7 @@ export interface FileRoutesByTo {
   '/events/$eventId': typeof _publicEventsEventIdRoute
   '/signin/$': typeof _publicSigninSplatRoute
   '/signup/$': typeof _publicSignupSplatRoute
+  '/checkout': typeof _authenticatedCheckoutIndexRoute
   '/dashboard': typeof _authenticatedDashboardIndexRoute
   '/events': typeof _publicEventsIndexRoute
 }
@@ -82,6 +91,7 @@ export interface FileRoutesById {
   '/__public/events/$eventId': typeof _publicEventsEventIdRoute
   '/__public/signin/$': typeof _publicSigninSplatRoute
   '/__public/signup/$': typeof _publicSignupSplatRoute
+  '/__authenticated/checkout/': typeof _authenticatedCheckoutIndexRoute
   '/__authenticated/dashboard/': typeof _authenticatedDashboardIndexRoute
   '/__public/events/': typeof _publicEventsIndexRoute
 }
@@ -92,6 +102,7 @@ export interface FileRouteTypes {
     | '/events/$eventId'
     | '/signin/$'
     | '/signup/$'
+    | '/checkout/'
     | '/dashboard/'
     | '/events/'
   fileRoutesByTo: FileRoutesByTo
@@ -100,6 +111,7 @@ export interface FileRouteTypes {
     | '/events/$eventId'
     | '/signin/$'
     | '/signup/$'
+    | '/checkout'
     | '/dashboard'
     | '/events'
   id:
@@ -110,6 +122,7 @@ export interface FileRouteTypes {
     | '/__public/events/$eventId'
     | '/__public/signin/$'
     | '/__public/signup/$'
+    | '/__authenticated/checkout/'
     | '/__authenticated/dashboard/'
     | '/__public/events/'
   fileRoutesById: FileRoutesById
@@ -141,6 +154,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof _publicIndexRouteImport
       parentRoute: typeof _publicRoute
+    }
+    '/__authenticated/checkout/': {
+      id: '/__authenticated/checkout/'
+      path: '/checkout'
+      fullPath: '/checkout/'
+      preLoaderRoute: typeof _authenticatedCheckoutIndexRouteImport
+      parentRoute: typeof _authenticatedRoute
     }
     '/__authenticated/dashboard/': {
       id: '/__authenticated/dashboard/'
@@ -181,10 +201,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface _authenticatedRouteChildren {
+  _authenticatedCheckoutIndexRoute: typeof _authenticatedCheckoutIndexRoute
   _authenticatedDashboardIndexRoute: typeof _authenticatedDashboardIndexRoute
 }
 
 const _authenticatedRouteChildren: _authenticatedRouteChildren = {
+  _authenticatedCheckoutIndexRoute: _authenticatedCheckoutIndexRoute,
   _authenticatedDashboardIndexRoute: _authenticatedDashboardIndexRoute,
 }
 
