@@ -1,13 +1,15 @@
-import { createFileRoute, useParams } from '@tanstack/react-router'
+import { createFileRoute, useNavigate, useParams } from '@tanstack/react-router'
 
 import { fetchEvents } from '#/API/events'
 import { useQuery } from '@tanstack/react-query'
+import { useAuth } from '@clerk/react'
 
 export const Route = createFileRoute('/__public/events/$eventId')({
   component: EventId,
 })
 
 function EventId() {
+  // Data Loading
   const { eventId } = Route.useParams()
 
   const { data } = useQuery({
@@ -16,6 +18,18 @@ function EventId() {
   })
 
   const selectedEvent = data.find((event) => event.id === eventId)
+
+  // Btn Handler
+  const navigate = useNavigate()
+  const { isLoaded, isSignedIn } = useAuth()
+
+  function handleBookNow() {
+    if (isSignedIn) {
+      navigate({ to: '/dashboard' })
+    } else {
+      navigate({ to: '/signin/$' })
+    }
+  }
 
   return (
     <>
@@ -34,13 +48,34 @@ function EventId() {
                 <p className="font-semibold">📅 {selectedEvent.date}</p>
                 <p className="font-semibold">📍 {selectedEvent.location}</p>
               </p>
-              <button className="btn bg-[#3C5EED] text-white">Book now</button>
+              <button
+                onClick={handleBookNow}
+                className="btn bg-[#3C5EED] text-white"
+              >
+                Book now
+              </button>
             </div>
           </div>
         </div>
       </header>
-      <main>
-        <p>{selectedEvent.description}</p>
+      <main className="flex m-10 justify-center gap-10">
+        <section>
+          <p className="badge badge-outline badge-info">
+            {selectedEvent.category}
+          </p>
+          <h2 className="font-bold text-xl my-4">About this event</h2>
+          <p>{selectedEvent.description}</p>
+        </section>
+        <section className="border-gray-400 border p-10">
+          <h2 className="font-bold text-xl my-4">Event details</h2>
+          <p className="text-2xl font-bold my-2">{selectedEvent.price} €</p>
+          <p className="text-gray-600 font-semibold">
+            {selectedEvent.availableSeats} places available
+          </p>
+          <p className="font-semibold text-gray-600 my-2">
+            📅 {selectedEvent.date}
+          </p>
+        </section>
       </main>
     </>
   )

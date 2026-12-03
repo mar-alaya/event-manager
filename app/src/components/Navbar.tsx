@@ -1,3 +1,4 @@
+import { Show, UserButton } from '@clerk/react'
 import { Link } from '@tanstack/react-router'
 
 export function NavBar() {
@@ -44,9 +45,14 @@ export function NavBar() {
         </ul>
       </div>
       <div className="navbar-end">
-        <Link to="/signin/$" className="btn btn-ghost text-white">
-          Login
-        </Link>
+        <Show when={'signed-out'}>
+          <Link to="/signin/$" className="btn btn-ghost text-white">
+            Login
+          </Link>
+        </Show>
+        <Show when={'signed-in'}>
+          <UserButton />
+        </Show>
       </div>
     </div>
   )
