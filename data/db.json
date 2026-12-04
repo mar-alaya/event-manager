@@ -71,22 +71,6 @@
       "price": 59,
       "maxParticipants": 150,
       "availableSeats": 150
-    },
-    {
-      "name": "test",
-      "email": "test@test",
-      "user": "user_3My3dkHrfcKzN1PwrHCRAhy2Gs9",
-      "event": "digital-future-summit",
-      "tickets": 1,
-      "id": "uXrD_FvWbO4"
-    },
-    {
-      "name": "test",
-      "email": "test@test",
-      "user": "user_3My3dkHrfcKzN1PwrHCRAhy2Gs9",
-      "event": "digital-future-summit",
-      "tickets": 1,
-      "id": "HHihS41ysXI"
     }
   ],
   "reservations": [

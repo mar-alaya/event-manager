@@ -37,20 +37,17 @@ export function NavBar() {
           Eventora
         </Link>
       </div>
-      <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1">
-          <li>
-            <Link to="/events">Events</Link>
-          </li>
-        </ul>
-      </div>
       <div className="navbar-end">
+        <Link to="/events">Events</Link>
         <Show when={'signed-out'}>
-          <Link to="/signin/$" className="btn btn-ghost text-white">
+          <Link to="/signin/$" className="mx-5">
             Login
           </Link>
         </Show>
         <Show when={'signed-in'}>
+          <Link to="/dashboard" className="mx-5">
+            My Account
+          </Link>
           <UserButton />
         </Show>
       </div>

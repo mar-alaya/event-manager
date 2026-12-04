@@ -163,7 +163,7 @@ function Checkout() {
             <div className="flex shrink-0 items-center rounded-md border border-[#DCE2EB]">
               <button
                 onClick={handleRemoveTickets}
-                className="btn btn-ghost size-10 rounded-none rounded-l-md p-0 text-lg text-[#3C5EED] hover:bg-[#EEF2FF]"
+                className={`btn btn-ghost size-10 rounded-none rounded-l-md p-0 text-lg text-[#3C5EED] hover:bg-[#EEF2FF] ${tickets < 1 ? 'bg-gray-200' : ''}`}
                 disabled={tickets < 1}
               >
                 -

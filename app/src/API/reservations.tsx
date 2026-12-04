@@ -13,3 +13,13 @@ export async function saveReservation(formInput: unknown) {
 
   return response.json()
 }
+
+export async function fetchReservations() {
+  const response = await fetch('http://localhost:3000/reservations')
+
+  if (!response.ok) {
+    throw new Error('Error by charging the reservations')
+  }
+
+  return response.json()
+}
