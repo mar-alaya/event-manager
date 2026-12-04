@@ -13,6 +13,7 @@ import { Route as _authenticatedRouteImport } from './routes/__authenticated'
 import { Route as _publicRouteImport } from './routes/__public'
 import { Route as _publicIndexRouteImport } from './routes/__public/index'
 import { Route as _authenticatedCheckoutEventIdRouteImport } from './routes/__authenticated/checkout/$eventId'
+import { Route as _authenticatedCheckoutSuccessRouteImport } from './routes/__authenticated/checkout/success'
 import { Route as _authenticatedDashboardIndexRouteImport } from './routes/__authenticated/dashboard/index'
 import { Route as _publicEventsIndexRouteImport } from './routes/__public/events/index'
 import { Route as _publicEventsEventIdRouteImport } from './routes/__public/events/$eventId'
@@ -36,6 +37,12 @@ const _authenticatedCheckoutEventIdRoute =
   _authenticatedCheckoutEventIdRouteImport.update({
     id: '/checkout/$eventId',
     path: '/checkout/$eventId',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedCheckoutSuccessRoute =
+  _authenticatedCheckoutSuccessRouteImport.update({
+    id: '/checkout/success',
+    path: '/checkout/success',
     getParentRoute: () => _authenticatedRoute,
   } as any)
 const _authenticatedDashboardIndexRoute =
@@ -68,6 +75,7 @@ const _publicSignupSplatRoute = _publicSignupSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof _publicIndexRoute
   '/checkout/$eventId': typeof _authenticatedCheckoutEventIdRoute
+  '/checkout/success': typeof _authenticatedCheckoutSuccessRoute
   '/events/$eventId': typeof _publicEventsEventIdRoute
   '/signin/$': typeof _publicSigninSplatRoute
   '/signup/$': typeof _publicSignupSplatRoute
@@ -77,6 +85,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof _publicIndexRoute
   '/checkout/$eventId': typeof _authenticatedCheckoutEventIdRoute
+  '/checkout/success': typeof _authenticatedCheckoutSuccessRoute
   '/events/$eventId': typeof _publicEventsEventIdRoute
   '/signin/$': typeof _publicSigninSplatRoute
   '/signup/$': typeof _publicSignupSplatRoute
@@ -89,6 +98,7 @@ export interface FileRoutesById {
   '/__public': typeof _publicRouteWithChildren
   '/__public/': typeof _publicIndexRoute
   '/__authenticated/checkout/$eventId': typeof _authenticatedCheckoutEventIdRoute
+  '/__authenticated/checkout/success': typeof _authenticatedCheckoutSuccessRoute
   '/__public/events/$eventId': typeof _publicEventsEventIdRoute
   '/__public/signin/$': typeof _publicSigninSplatRoute
   '/__public/signup/$': typeof _publicSignupSplatRoute
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/checkout/$eventId'
+    | '/checkout/success'
     | '/events/$eventId'
     | '/signin/$'
     | '/signup/$'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/checkout/$eventId'
+    | '/checkout/success'
     | '/events/$eventId'
     | '/signin/$'
     | '/signup/$'
@@ -120,6 +132,7 @@ export interface FileRouteTypes {
     | '/__public'
     | '/__public/'
     | '/__authenticated/checkout/$eventId'
+    | '/__authenticated/checkout/success'
     | '/__public/events/$eventId'
     | '/__public/signin/$'
     | '/__public/signup/$'
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _authenticatedCheckoutEventIdRouteImport
       parentRoute: typeof _authenticatedRoute
     }
+    '/__authenticated/checkout/success': {
+      id: '/__authenticated/checkout/success'
+      path: '/checkout/success'
+      fullPath: '/checkout/success'
+      preLoaderRoute: typeof _authenticatedCheckoutSuccessRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
     '/__authenticated/dashboard/': {
       id: '/__authenticated/dashboard/'
       path: '/dashboard'
@@ -202,11 +222,13 @@ declare module '@tanstack/react-router' {
 
 interface _authenticatedRouteChildren {
   _authenticatedCheckoutEventIdRoute: typeof _authenticatedCheckoutEventIdRoute
+  _authenticatedCheckoutSuccessRoute: typeof _authenticatedCheckoutSuccessRoute
   _authenticatedDashboardIndexRoute: typeof _authenticatedDashboardIndexRoute
 }
 
 const _authenticatedRouteChildren: _authenticatedRouteChildren = {
   _authenticatedCheckoutEventIdRoute: _authenticatedCheckoutEventIdRoute,
+  _authenticatedCheckoutSuccessRoute: _authenticatedCheckoutSuccessRoute,
   _authenticatedDashboardIndexRoute: _authenticatedDashboardIndexRoute,
 }
 

@@ -1,9 +1,10 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { fetchEvents } from '#/API/events'
 import { useState } from 'react'
 import { useForm } from '@tanstack/react-form'
 import { useUser } from '@clerk/react'
+import { saveReservation } from '#/API/reservations'
 
 export const Route = createFileRoute('/__authenticated/checkout/$eventId')({
   component: Checkout,
@@ -15,6 +16,7 @@ function Checkout() {
   const { user } = useUser()
   const { eventId } = Route.useParams()
   const userID = user?.id
+  const navigate = useNavigate()
 
   // Tickets Flow
 
@@ -37,14 +39,9 @@ function Checkout() {
       tickets: null,
     },
     onSubmit: async ({ value }) => {
-      console.log({ ...value, tickets })
-    },
-    validators: {
-      onSubmit: ({ value }) => {
-        if (!value.email.includes('@')) {
-          return 'Please write a valid email'
-        }
-      },
+      const formInput = { ...value, tickets }
+      saveReservation(formInput)
+      navigate({ to: '/checkout/success' })
     },
   })
 
@@ -78,7 +75,7 @@ function Checkout() {
       </header>
       <main className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 px-4 py-8 text-[#2C2E2F] sm:px-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <section className="rounded-lg border border-[#DCE2EB] bg-white p-5 sm:p-8">
-          <h3 className="text-xl font-bold sm:text-2xl">Attendee details</h3>
+          <h2 className="text-xl font-bold sm:text-2xl">Attendee details</h2>
 
           <form
             onSubmit={(e) => {
@@ -134,16 +131,16 @@ function Checkout() {
         </section>
 
         <section className="rounded-lg border border-[#DCE2EB] bg-white p-5 sm:p-8">
-          <h3 className="text-xl font-bold sm:text-2xl">Booking summary</h3>
+          <h2 className="text-xl font-bold sm:text-2xl">Booking summary</h2>
 
           <div className="mt-6 grid items-start gap-x-4 gap-y-1.5 sm:grid-cols-[7rem_minmax(0,1fr)]">
             <img
               src={selectedEvent.imageUrl}
               className="mb-2 h-36 w-full rounded-md object-cover sm:row-span-4 sm:mb-0 sm:h-28"
             />
-            <h4 className="text-base leading-snug font-semibold sm:col-start-2">
+            <h3 className="text-base leading-snug font-semibold sm:col-start-2">
               {selectedEvent.title}
-            </h4>
+            </h3>
             <p className="text-sm text-[#5D6675] sm:col-start-2">
               {selectedEvent.date}
             </p>

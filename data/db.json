@@ -71,7 +71,41 @@
       "price": 59,
       "maxParticipants": 150,
       "availableSeats": 150
+    },
+    {
+      "name": "test",
+      "email": "test@test",
+      "user": "user_3My3dkHrfcKzN1PwrHCRAhy2Gs9",
+      "event": "digital-future-summit",
+      "tickets": 1,
+      "id": "uXrD_FvWbO4"
+    },
+    {
+      "name": "test",
+      "email": "test@test",
+      "user": "user_3My3dkHrfcKzN1PwrHCRAhy2Gs9",
+      "event": "digital-future-summit",
+      "tickets": 1,
+      "id": "HHihS41ysXI"
     }
   ],
-  "reservations": []
+  "reservations": [
+    {
+      "name": "test",
+      "email": "test@test",
+      "user": "user_3My3dkHrfcKzN1PwrHCRAhy2Gs9",
+      "event": "digital-future-summit",
+      "tickets": 1,
+      "id": "k92eIZHRy3s"
+    },
+    {
+      "name": "Mar",
+      "email": "mar@mar.de",
+      "user": "user_3My3dkHrfcKzN1PwrHCRAhy2Gs9",
+      "event": "digital-future-summit",
+      "tickets": 2,
+      "id": "RETM6Qafbdo"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
