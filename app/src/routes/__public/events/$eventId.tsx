@@ -37,7 +37,7 @@ function EventId() {
 
   function handleBookNow() {
     if (isSignedIn) {
-      navigate({ to: '/checkout' })
+      navigate({ to: `/checkout/${selectedEvent.id}` })
     } else {
       navigate({ to: '/signin/$' })
     }
