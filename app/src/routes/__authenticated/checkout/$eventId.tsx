@@ -2,6 +2,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { fetchEvents } from '#/API/events'
 import { useState } from 'react'
+import { useForm } from '@tanstack/react-form'
+import { useUser } from '@clerk/react'
 
 export const Route = createFileRoute('/__authenticated/checkout/$eventId')({
   component: Checkout,
@@ -10,9 +12,43 @@ export const Route = createFileRoute('/__authenticated/checkout/$eventId')({
 function Checkout() {
   // States & Settings
   const [tickets, setTickets] = useState(0)
+  const { user } = useUser()
+  const { eventId } = Route.useParams()
+  const userID = user?.id
+
+  // Tickets Flow
+
+  function handleAddTickets() {
+    setTickets(tickets + 1)
+  }
+
+  function handleRemoveTickets() {
+    setTickets(tickets - 1)
+  }
+
+  // Form Flow
+
+  const form = useForm({
+    defaultValues: {
+      name: '',
+      email: '',
+      user: userID,
+      event: eventId,
+      tickets: null,
+    },
+    onSubmit: async ({ value }) => {
+      console.log({ ...value, tickets })
+    },
+    validators: {
+      onSubmit: ({ value }) => {
+        if (!value.email.includes('@')) {
+          return 'Please write a valid email'
+        }
+      },
+    },
+  })
 
   // Data Loading
-  const { eventId } = Route.useParams()
 
   const { data, isPending, isError, error } = useQuery({
     queryKey: ['events'],
@@ -32,6 +68,7 @@ function Checkout() {
   if (!selectedEvent) {
     return <p>Event not found</p>
   }
+
   return (
     <>
       <header>
@@ -43,36 +80,43 @@ function Checkout() {
         <section className="rounded-lg border border-[#DCE2EB] bg-white p-5 sm:p-8">
           <h3 className="text-xl font-bold sm:text-2xl">Attendee details</h3>
 
-          <form className="mt-6 space-y-4">
-            <fieldset className="fieldset w-full">
-              <legend className="fieldset-legend text-sm font-medium">
-                Full name *
-              </legend>
-              <input
-                type="text"
-                className="input h-11 w-full rounded-md border-[#DCE2EB] bg-white px-3 text-base focus:border-[#3C5EED]"
-                placeholder="Max Mustermann"
-                required
-              />
-            </fieldset>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              form.handleSubmit()
+            }}
+            className="mt-6 space-y-4"
+          >
+            <form.Field name="name">
+              {(field) => (
+                <input
+                  type="text"
+                  className="input h-11 w-full rounded-md border-[#DCE2EB] bg-white px-3 text-base focus:border-[#3C5EED]"
+                  placeholder="Max Mustermann"
+                  required
+                  value={field.state.value}
+                  onChange={(e) => field.handleChange(e.target.value)}
+                />
+              )}
+            </form.Field>
 
-            <fieldset className="fieldset w-full">
-              <legend className="fieldset-legend text-sm font-medium">
-                Email Address
-              </legend>
-              <input
-                type="text"
-                className="input h-11 w-full rounded-md border-[#DCE2EB] bg-white px-3 text-base focus:border-[#3C5EED]"
-                placeholder="max.mustermann@web.de"
-                required
-              />
-            </fieldset>
+            <form.Field name="email">
+              {(field) => (
+                <input
+                  type="text"
+                  className="input h-11 w-full rounded-md border-[#DCE2EB] bg-white px-3 text-base focus:border-[#3C5EED]"
+                  placeholder="max.mustermann@web.de"
+                  required
+                  value={field.state.value}
+                  onChange={(e) => field.handleChange(e.target.value)}
+                />
+              )}
+            </form.Field>
 
             <fieldset className="fieldset">
               <label className="label cursor-pointer items-start gap-3 text-sm leading-6 whitespace-normal text-[#2C2E2F]">
                 <input
                   type="checkbox"
-                  defaultChecked
                   className="checkbox mt-0.5 size-5 shrink-0 rounded border-[#A9B5C8] checked:border-[#3C5EED] checked:bg-[#3C5EED] checked:text-white"
                   required
                 />
@@ -120,13 +164,20 @@ function Checkout() {
             </div>
 
             <div className="flex shrink-0 items-center rounded-md border border-[#DCE2EB]">
-              <button className="btn btn-ghost size-10 rounded-none rounded-l-md p-0 text-lg text-[#3C5EED] hover:bg-[#EEF2FF]">
+              <button
+                onClick={handleRemoveTickets}
+                className="btn btn-ghost size-10 rounded-none rounded-l-md p-0 text-lg text-[#3C5EED] hover:bg-[#EEF2FF]"
+                disabled={tickets < 1}
+              >
                 -
               </button>
               <p className="flex h-10 w-10 items-center justify-center border-x border-[#DCE2EB] font-semibold tabular-nums">
-                0
+                {tickets}
               </p>
-              <button className="btn btn-ghost size-10 rounded-none rounded-r-md p-0 text-lg text-[#3C5EED] hover:bg-[#EEF2FF]">
+              <button
+                onClick={handleAddTickets}
+                className="btn btn-ghost size-10 rounded-none rounded-r-md p-0 text-lg text-[#3C5EED] hover:bg-[#EEF2FF]"
+              >
                 +
               </button>
             </div>
@@ -134,7 +185,7 @@ function Checkout() {
 
           <div className="flex items-center justify-between gap-4 border-t border-[#DCE2EB] pt-5 text-lg font-bold">
             <p>Total price</p>
-            <p className="tabular-nums">0 €</p>
+            <p className="tabular-nums">{tickets * selectedEvent.price} €</p>
           </div>
         </section>
       </main>
