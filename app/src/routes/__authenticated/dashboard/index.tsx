@@ -1,7 +1,7 @@
 import { fetchReservations, cancelReservation } from '#/API/reservations'
 import { fetchEvents } from '#/API/events'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { ReservationCard } from '#/components/ReservationCard'
 import { useUser } from '@clerk/react'
@@ -88,6 +88,14 @@ function RouteComponent() {
                 cancelHandler={() => handleCancelClick(booking.id)}
               />
             ))}
+            {reservationsWithData.length < 1 ? (
+              <div className="text-center bg-gray-100 p-10 rounded-md">
+                <p>No Reservations Found</p>
+                <Link to="/events" className="mt-5 btn bg-[#3C5EED] text-white">
+                  Browse Events
+                </Link>
+              </div>
+            ) : null}
           </div>
         </section>
       </main>
