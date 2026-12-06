@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
+import type { ChangeEvent } from 'react'
 
 import { useQuery } from '@tanstack/react-query'
 import { fetchEvents } from '#/API/events'
@@ -32,15 +33,16 @@ function Events() {
 
   // Search Bar Flow
 
-  function handleSearch(input) {
-    setInput(input.target.value)
-
-    const results = data.filter((event) => {
-      input.target.value.includes(event.title)
-    })
-
-    console.log(results)
+  function handleSearch(event: ChangeEvent<HTMLInputElement>) {
+    setInput(event.target.value)
   }
+
+  const search = input.trim().toLowerCase()
+  const results = data.filter((event) =>
+    event.title.toLowerCase().includes(search),
+  )
+
+  console.log(results)
 
   return (
     <>
@@ -49,22 +51,28 @@ function Events() {
       </section>
       <section className="p-10">
         <div className="flex flex-col gap-5">
-          {data.map((event) => {
+          <p className="text-center">
+            {results.length === 0 ? <p>0 events found</p> : ''}
+          </p>
+          {results.map((event) => {
             return (
-              <EventCard
-                key={event.id}
-                title={event.title}
-                description={event.description}
-                imageUrl={event.imageUrl}
-                date={event.date}
-                location={event.location}
-                category={event.category}
-                price={event.price}
-                availableSeats={event.availableSeats}
-                handler={() => navigate({ to: `/events/${event.id}` })}
-              />
+              <>
+                <EventCard
+                  key={event.id}
+                  title={event.title}
+                  description={event.description}
+                  imageUrl={event.imageUrl}
+                  date={event.date}
+                  location={event.location}
+                  category={event.category}
+                  price={event.price}
+                  availableSeats={event.availableSeats}
+                  handler={() => navigate({ to: `/events/${event.id}` })}
+                />
+              </>
             )
           })}
+          <p>{results.lenght === 0 ? 'No events found' : ''}</p>
         </div>
       </section>
     </>

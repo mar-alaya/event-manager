@@ -1,28 +1,45 @@
 import { fetchReservations } from '#/API/reservations'
+import { fetchEvents } from '#/API/events'
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
+
+import { ReservationCard } from '#/components/ReservationCard'
+import { useUser } from '@clerk/react'
 
 export const Route = createFileRoute('/__authenticated/dashboard/')({
   component: RouteComponent,
 })
 
 function RouteComponent() {
-  // Data Loading
+  // States & Settings
+  const { user } = useUser()
+  const userID = user?.id
 
-  const { data, isPending, isError, error } = useQuery({
+  // Reservations Data Loading
+
+  const {
+    data: reservations,
+    isPending,
+    isError,
+    error,
+  } = useQuery({
     queryKey: ['reservations'],
     queryFn: fetchReservations,
   })
 
+  const { data: events } = useQuery({
+    queryKey: ['events'],
+    queryFn: fetchEvents,
+  })
+
   if (isPending) {
-    return <p>Loading reservations...</p>
+    return <p>Loading...</p>
   }
 
   if (isError) {
     return <p>Error: {error.message}</p>
   }
 
-  console.log(data)
   return (
     <>
       <header>
