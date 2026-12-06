@@ -1,6 +1,6 @@
-import { fetchReservations } from '#/API/reservations'
+import { fetchReservations, cancelReservation } from '#/API/reservations'
 import { fetchEvents } from '#/API/events'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { ReservationCard } from '#/components/ReservationCard'
@@ -21,6 +21,7 @@ function RouteComponent() {
     isPending,
     isError,
     error,
+    refetch,
   } = useQuery({
     queryKey: ['reservations'],
     queryFn: fetchReservations,
@@ -39,6 +40,7 @@ function RouteComponent() {
     return <p>Error: {error.message}</p>
   }
 
+  // Reservation Cards
   const reservationsList = reservations.filter(
     (reservation) => reservation.user === userID,
   )
@@ -47,6 +49,19 @@ function RouteComponent() {
     const event = events.find((event) => event.id === reservation.event)
     return { ...reservation, event }
   })
+
+  // Cancel Booking
+  function handleCancelClick(reservationId: string) {
+    const confirmed = window.confirm(
+      'Are you sure you want to cancel your reservation?',
+    )
+
+    if (confirmed) {
+      cancelReservation(reservationId)
+    }
+
+    refetch(reservationsWithData)
+  }
 
   return (
     <>
@@ -70,6 +85,7 @@ function RouteComponent() {
                 date={booking.event?.date}
                 location={booking.event?.location}
                 tickets={booking.tickets}
+                cancelHandler={() => handleCancelClick(booking.id)}
               />
             ))}
           </div>

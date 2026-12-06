@@ -4,6 +4,7 @@ type ReservationCardProps = {
   location: string
   tickets: number
   imageUrl: string
+  cancelHandler: () => void
 }
 
 export function ReservationCard({
@@ -12,6 +13,7 @@ export function ReservationCard({
   location,
   tickets,
   imageUrl,
+  cancelHandler,
 }: ReservationCardProps) {
   return (
     <>
@@ -28,12 +30,15 @@ export function ReservationCard({
         </div>
         <div className="border-l border-gray-200 flex flex-col items-center justify-center gap-5 p-5">
           <div className=" flex flex-col gap-2">
-            <p className="text-xl font-bold">𖤘 {tickets} tickets</p>
+            <p className="text-xl font-bold">𖤘 {tickets} ticket(s)</p>
             <button className="mt-5 btn bg-[#3C5EED] text-white">
               ⌕ View Booking
             </button>
-            <button className="mt-5 btn bg-[#c52921] text-white">
-              ✖ Cancel Booking
+            <button
+              onClick={cancelHandler}
+              className="mt-5 btn bg-[#c52921] text-white"
+            >
+              ❌️ Cancel Booking
             </button>
           </div>
         </div>

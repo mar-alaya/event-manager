@@ -73,15 +73,6 @@
       "availableSeats": 150
     }
   ],
-  "reservations": [
-    {
-      "name": "test",
-      "email": "test@test",
-      "user": "user_3My3dkHrfcKzN1PwrHCRAhy2Gs9",
-      "event": "digital-future-summit",
-      "tickets": 1,
-      "id": "k92eIZHRy3s"
-    }
-  ],
+  "reservations": [],
   "$schema": "./node_modules/json-server/schema.json"
 }
