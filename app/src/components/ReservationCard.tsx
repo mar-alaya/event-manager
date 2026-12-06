@@ -1,23 +1,23 @@
 type ReservationCardProps = {
   title: string
-  imageUrl: string
   date: string
   location: string
   tickets: number
+  imageUrl: string
 }
 
 export function ReservationCard({
   title,
-  imageUrl,
   date,
   location,
   tickets,
+  imageUrl,
 }: ReservationCardProps) {
   return (
     <>
       <div className="card card-side bg-[#f6f8f9] shadow-md border-gray-200 border">
         <figure>
-          <img src={imageUrl} alt={title} className="max-w-2xs" />
+          <img src={imageUrl} alt={title} className="max-w-3xs" />
         </figure>
         <div className="flex-1 p-5 flex flex-col gap-5">
           <h2 className="text-xl font-bold tracking-wide">{title}</h2>
@@ -28,7 +28,7 @@ export function ReservationCard({
         </div>
         <div className="border-l border-gray-200 flex flex-col items-center justify-center gap-5 p-5">
           <div className=" flex flex-col gap-2">
-            <p className="text-2xl font-bold">𖤘 {tickets} tickets</p>
+            <p className="text-xl font-bold">𖤘 {tickets} tickets</p>
             <button className="mt-5 btn bg-[#3C5EED] text-white">
               ⌕ View Booking
             </button>

@@ -14,7 +14,6 @@ function RouteComponent() {
   // States & Settings
   const { user } = useUser()
   const userID = user?.id
-
   // Reservations Data Loading
 
   const {
@@ -40,6 +39,15 @@ function RouteComponent() {
     return <p>Error: {error.message}</p>
   }
 
+  const reservationsList = reservations.filter(
+    (reservation) => reservation.user === userID,
+  )
+
+  const reservationsWithData = reservationsList.map((reservation) => {
+    const event = events.find((event) => event.id === reservation.event)
+    return { ...reservation, event }
+  })
+
   return (
     <>
       <header>
@@ -48,13 +56,22 @@ function RouteComponent() {
         </div>
       </header>
       <main>
-        <section>
-          <h2>My Bookings</h2>
+        <h2 className="text-center p-10 font-bold text-2xl">My Bookings</h2>
+        <section className="mx-20">
           <div>
-            <h3>Upcoming Events</h3>
-          </div>
-          <div>
-            <h3>Past Events</h3>
+            <h3 className="text-center p-10 font-semibold text-xl">
+              Upcoming Events
+            </h3>
+            {reservationsWithData.map((booking) => (
+              <ReservationCard
+                key={booking.id}
+                imageUrl={booking.event?.imageUrl}
+                title={booking.event?.title}
+                date={booking.event?.date}
+                location={booking.event?.location}
+                tickets={booking.tickets}
+              />
+            ))}
           </div>
         </section>
       </main>
