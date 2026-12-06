@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 
 export function NavBar() {
   return (
-    <div className="navbar shadow-sm bg-[#3C5EED] text-white font-semibold">
+    <div className="navbar <shadow-sm bg-[#3C5EED] text-white font-semibold>">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -33,11 +33,11 @@ export function NavBar() {
             </li>
           </ul>
         </div>
-        <Link to="/" className="text-xl">
+        <Link to="/" className="text-xl p-5 font-semibold">
           Eventora
         </Link>
       </div>
-      <div className="navbar-end">
+      <div className="navbar-end p-5">
         <Link to="/events">Events</Link>
         <Show when={'signed-out'}>
           <Link to="/signin/$" className="mx-5">

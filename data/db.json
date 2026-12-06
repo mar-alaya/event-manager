@@ -73,6 +73,23 @@
       "availableSeats": 150
     }
   ],
-  "reservations": [],
+  "reservations": [
+    {
+      "name": "mar",
+      "email": "nar",
+      "user": "user_3My3dkHrfcKzN1PwrHCRAhy2Gs9",
+      "event": "digital-future-summit",
+      "tickets": 0,
+      "id": "xniogNxV2gM"
+    },
+    {
+      "name": "gfdg",
+      "email": "dgfdfg",
+      "user": "user_3My3dkHrfcKzN1PwrHCRAhy2Gs9",
+      "event": "design-thinking-workshop",
+      "tickets": 0,
+      "id": "xUPKRM2k2gM"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
