@@ -17,7 +17,7 @@ export function ReservationCard({
 }: ReservationCardProps) {
   return (
     <>
-      <div className="card card-side bg-[#f6f8f9] shadow-md border-gray-200 border">
+      <div className="card card-side bg-[#f6f8f9] shadow-md border-gray-200 border my-5">
         <figure>
           <img src={imageUrl} alt={title} className="max-w-3xs" />
         </figure>

@@ -123,9 +123,10 @@ function Checkout() {
 
             <button
               type="submit"
-              className="btn h-11 w-full rounded-md border-transparent bg-[#3C5EED] px-5 font-semibold text-white shadow-none hover:bg-[#2D49C7] sm:w-auto"
+              className={`btn h-11 w-full rounded-md border-transparent bg-[#3C5EED] px-5 font-semibold text-white shadow-none hover:bg-[#2D49C7] sm:w-auto ${tickets < 1 ? 'bg-gray-400' : ''}`}
+              disabled={tickets < 1}
             >
-              🔒︎ Confirm booking
+              🔒︎ Confirm booking"
             </button>
           </form>
         </section>
