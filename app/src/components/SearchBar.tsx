@@ -1,6 +1,6 @@
 export function SearchBar({ input, handler }) {
   return (
-    <label className="input">
+    <label className="input w-full sm:max-w-sm">
       <svg
         className="h-[1em] opacity-50"
         xmlns="http://www.w3.org/2000/svg"

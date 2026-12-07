@@ -7,7 +7,7 @@ export const Route = createFileRoute('/__public/signin/$')({
 
 function Signin() {
   return (
-    <div className="flex justify-center m-5">
+    <div className="mx-auto flex w-full max-w-md justify-center px-4 py-6 sm:px-6 sm:py-10">
       <SignIn
         path="/signin"
         signUpUrl="/signup"

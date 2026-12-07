@@ -72,11 +72,13 @@ function RouteComponent() {
   return (
     <>
       <header>
-        <div className="hero min-h-[30vh] bg-[#3C5EED] text-white">
-          <h1 className="mb-5 text-5xl font-bold">My Account</h1>
+        <div className="hero min-h-[30vh] bg-[#3C5EED] px-4 py-8 text-center text-white">
+          <h1 className="text-3xl font-bold sm:text-4xl lg:text-5xl">
+            My Account
+          </h1>
         </div>
       </header>
-      <main>
+      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
         <h2 className="text-center p-10 font-bold text-2xl">My Bookings</h2>
         <section className="mx-20">
           <div>

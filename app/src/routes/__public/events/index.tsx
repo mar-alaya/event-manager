@@ -46,11 +46,11 @@ function Events() {
 
   return (
     <>
-      <section className="text-center mt-5">
+      <section className="mx-auto mt-5 w-full max-w-6xl px-4 text-center sm:px-6">
         <SearchBar input={input} handler={handleSearch} />
       </section>
-      <section className="p-10">
-        <div className="flex flex-col gap-5 mx-auto max-w-6xl px-4">
+      <section className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+        <div className="flex flex-col gap-4 sm:gap-5">
           <p className="text-center">
             {results.length === 0 ? <p>0 events found</p> : ''}
           </p>
