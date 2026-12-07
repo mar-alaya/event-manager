@@ -12,7 +12,7 @@ export const Route = createFileRoute('/__authenticated/checkout/$eventId')({
 
 function Checkout() {
   // States & Settings
-  const [tickets, setTickets] = useState(0)
+  const [tickets, setTickets] = useState(1)
   const { user } = useUser()
   const { eventId } = Route.useParams()
   const userID = user?.id
@@ -100,7 +100,7 @@ function Checkout() {
             <form.Field name="email">
               {(field) => (
                 <input
-                  type="text"
+                  type="email"
                   className="input h-11 w-full rounded-md border-[#DCE2EB] bg-white px-3 text-base focus:border-[#3C5EED]"
                   placeholder="max.mustermann@web.de"
                   required

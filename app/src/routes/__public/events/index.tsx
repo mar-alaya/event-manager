@@ -50,7 +50,7 @@ function Events() {
         <SearchBar input={input} handler={handleSearch} />
       </section>
       <section className="p-10">
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5 mx-auto max-w-6xl px-4">
           <p className="text-center">
             {results.length === 0 ? <p>0 events found</p> : ''}
           </p>
