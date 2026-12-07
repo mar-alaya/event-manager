@@ -29,16 +29,10 @@ export async function cancelReservation(reservationId: string) {
     `http://localhost:3000/reservations/${reservationId}`,
     {
       method: 'DELETE',
-      headers: {
-        'Content-type': 'application/json',
-      },
-      body: JSON.stringify(reservationId),
     },
   )
 
   if (!response.ok) {
     throw new Error('Error by cancelling the reservation')
   }
-
-  return response.json()
 }

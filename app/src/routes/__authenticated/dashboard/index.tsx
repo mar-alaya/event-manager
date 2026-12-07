@@ -1,6 +1,6 @@
 import { fetchReservations, cancelReservation } from '#/API/reservations'
 import { fetchEvents } from '#/API/events'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { ReservationCard } from '#/components/ReservationCard'
@@ -14,6 +14,7 @@ function RouteComponent() {
   // States & Settings
   const { user } = useUser()
   const userID = user?.id
+  const queryClient = useQueryClient()
   // Reservations Data Loading
 
   const {
@@ -51,16 +52,22 @@ function RouteComponent() {
   })
 
   // Cancel Booking
+
+  const cancelBooking = useMutation({
+    mutationFn: cancelReservation,
+    onSuccess: () => {
+      return queryClient.invalidateQueries({ queryKey: ['reservations'] })
+    },
+  })
+
   function handleCancelClick(reservationId: string) {
     const confirmed = window.confirm(
-      'Are you sure you want to cancel your reservation?',
+      'Are you sure you want to cancel this booking?',
     )
 
-    if (confirmed) {
-      cancelReservation(reservationId)
-    }
+    if (!confirmed) return
 
-    refetch(reservationsWithData)
+    cancelBooking.mutate(reservationId)
   }
 
   return (
