@@ -12,7 +12,6 @@ function EventId() {
   // Data Loading
   const { eventId } = Route.useParams()
   const navigate = useNavigate()
-  const { isLoaded, isSignedIn } = useAuth()
 
   const { data, isPending, isError, error } = useQuery({
     queryKey: ['events'],
@@ -36,11 +35,7 @@ function EventId() {
   // Btn Handler
 
   function handleBookNow() {
-    if (isSignedIn) {
-      navigate({ to: `/checkout/${selectedEvent.id}` })
-    } else {
-      navigate({ to: '/signin/$' })
-    }
+    navigate({ to: `/checkout/${selectedEvent.id}` })
   }
 
   return (

@@ -14,7 +14,7 @@ const queryClient = new QueryClient()
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   root.render(
-    <ClerkProvider>
+    <ClerkProvider signInUrl="/signin" signUpUrl="/signup">
       <QueryClientProvider client={queryClient}>
         <RouterProvider router={router} />
       </QueryClientProvider>
