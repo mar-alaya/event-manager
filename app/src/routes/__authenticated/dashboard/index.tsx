@@ -15,6 +15,13 @@ function RouteComponent() {
   const { user } = useUser()
   const userID = user?.id
   const queryClient = useQueryClient()
+
+  const cancelBooking = useMutation({
+    mutationFn: cancelReservation,
+    onSuccess: () => {
+      return queryClient.invalidateQueries({ queryKey: ['reservations'] })
+    },
+  })
   // Reservations Data Loading
 
   const {
@@ -22,7 +29,6 @@ function RouteComponent() {
     isPending,
     isError,
     error,
-    refetch,
   } = useQuery({
     queryKey: ['reservations'],
     queryFn: fetchReservations,
@@ -52,13 +58,6 @@ function RouteComponent() {
   })
 
   // Cancel Booking
-
-  const cancelBooking = useMutation({
-    mutationFn: cancelReservation,
-    onSuccess: () => {
-      return queryClient.invalidateQueries({ queryKey: ['reservations'] })
-    },
-  })
 
   function handleCancelClick(reservationId: string) {
     const confirmed = window.confirm(

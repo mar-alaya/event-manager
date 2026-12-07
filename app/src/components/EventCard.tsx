@@ -23,7 +23,7 @@ export function EventCard({
 }: EventCardProps) {
   return (
     <>
-      <div className="card card-side bg-[#f6f8f9] shadow-md mx-20 border-gray-200 border">
+      <div className="card sm:card-side bg-[#f6f8f9] shadow-md border-gray-200 border">
         <figure>
           <img src={imageUrl} alt={title} className="max-w-2xs" />
         </figure>
